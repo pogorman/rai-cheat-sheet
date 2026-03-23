@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAI Cheat Sheet — Selling Copilot Studio Agents</title>
+  <style>
+    :root {
+      --blue-900: #0f2b46;
+      --blue-700: #0e4f8b;
+      --blue-600: #0078d4;
+      --blue-500: #2b88d8;
+      --blue-100: #deecf9;
+      --blue-50: #f0f6fc;
+      --green-700: #107c10;
+      --green-100: #dff6dd;
+      --amber-700: #8a6914;
+      --amber-100: #fff4ce;
+      --red-700: #a4262c;
+      --red-100: #fde7e9;
+      --purple-700: #5c2d91;
+      --purple-100: #ece4f4;
+      --gray-900: #1b1a19;
+      --gray-700: #3b3a39;
+      --gray-500: #605e5c;
+      --gray-300: #a19f9d;
+      --gray-100: #edebe9;
+      --gray-50: #faf9f8;
+      --white: #ffffff;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
+      --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+      --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.1);
+      --radius: 8px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--gray-900);
+      background: var(--gray-50);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--blue-900) 0%, var(--blue-700) 100%);
+      color: var(--white);
+      padding: 3rem 2rem 2.5rem;
+    }
+
+    header .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    header h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+
+    header p {
+      font-size: 1.1rem;
+      opacity: 0.85;
+      max-width: 700px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.25rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 100px;
+      padding: 0.3rem 0.9rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
+
+    section {
+      margin-bottom: 2.5rem;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--blue-900);
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--blue-600);
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--blue-700);
+      margin-bottom: 0.6rem;
+      margin-top: 1.5rem;
+    }
+
+    h3:first-child {
+      margin-top: 0;
+    }
+
+    p, li {
+      color: var(--gray-700);
+      font-size: 0.95rem;
+    }
+
+    p + p {
+      margin-top: 0.6rem;
+    }
+
+    /* Framework Stack */
+    .stack-grid {
+      display: grid;
+      grid-template-columns: 160px 240px 1fr;
+      gap: 0;
+      border: 1px solid var(--gray-100);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 1.5rem;
+    }
+
+    .stack-grid .hdr {
+      background: var(--blue-900);
+      color: var(--white);
+      font-weight: 600;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.6rem 1rem;
+    }
+
+    .stack-grid .cell {
+      padding: 0.6rem 1rem;
+      font-size: 0.9rem;
+      border-top: 1px solid var(--gray-100);
+      display: flex;
+      align-items: center;
+    }
+
+    .stack-grid .cell:nth-child(6n+4),
+    .stack-grid .cell:nth-child(6n+5),
+    .stack-grid .cell:nth-child(6n+6) {
+      background: var(--blue-50);
+    }
+
+    .stack-grid .cell strong {
+      color: var(--blue-700);
+    }
+
+    /* Talking Points */
+    .talk-card {
+      background: var(--white);
+      border: 1px solid var(--gray-100);
+      border-left: 4px solid var(--blue-600);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .talk-card h3 {
+      color: var(--blue-900);
+      margin-top: 0;
+      margin-bottom: 0.5rem;
+      font-size: 1.05rem;
+    }
+
+    .talk-card .quote {
+      font-style: italic;
+      color: var(--blue-600);
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .talk-card ul {
+      margin-left: 1.2rem;
+      margin-top: 0.4rem;
+    }
+
+    .talk-card li {
+      margin-bottom: 0.3rem;
+    }
+
+    /* Pillar cards */
+    .pillar-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .pillar {
+      background: var(--white);
+      border: 1px solid var(--gray-100);
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pillar .pillar-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 0.4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .pillar .dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .pillar ul {
+      margin-left: 1.2rem;
+      font-size: 0.88rem;
+    }
+
+    .pillar li {
+      margin-bottom: 0.2rem;
+    }
+
+    .dot-blue { background: var(--blue-600); }
+    .dot-green { background: var(--green-700); }
+    .dot-amber { background: var(--amber-700); }
+    .dot-red { background: var(--red-700); }
+    .dot-purple { background: var(--purple-700); }
+    .dot-gray { background: var(--gray-500); }
+
+    /* Maturity table */
+    .maturity-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      margin-top: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .maturity-table th {
+      background: var(--blue-900);
+      color: var(--white);
+      font-weight: 600;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.7rem 1rem;
+      text-align: left;
+    }
+
+    .maturity-table td {
+      padding: 0.6rem 1rem;
+      font-size: 0.9rem;
+      border-bottom: 1px solid var(--gray-100);
+      vertical-align: top;
+    }
+
+    .maturity-table tbody tr:nth-child(even) {
+      background: var(--blue-50);
+    }
+
+    .maturity-table tbody tr:hover {
+      background: var(--blue-100);
+    }
+
+    /* HAX Guidelines */
+    .hax-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .hax-card {
+      display: flex;
+      gap: 0.75rem;
+      background: var(--white);
+      border: 1px solid var(--gray-100);
+      border-radius: var(--radius);
+      padding: 0.9rem 1rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hax-num {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--blue-600);
+      color: var(--white);
+      font-weight: 700;
+      font-size: 0.82rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hax-card .hax-body strong {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--gray-900);
+      margin-bottom: 0.2rem;
+    }
+
+    .hax-card .hax-body span {
+      font-size: 0.85rem;
+      color: var(--gray-500);
+    }
+
+    /* Design checklist */
+    .checklist {
+      list-style: none;
+      margin: 1rem 0;
+      padding: 0;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      padding: 0.7rem 1rem;
+      background: var(--white);
+      border: 1px solid var(--gray-100);
+      border-radius: var(--radius);
+      margin-bottom: 0.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .checklist .check-icon {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 4px;
+      border: 2px solid var(--blue-600);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .checklist .check-icon::after {
+      content: "";
+      display: block;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      background: var(--blue-600);
+    }
+
+    .checklist .check-ref {
+      font-size: 0.78rem;
+      color: var(--blue-600);
+      font-weight: 600;
+    }
+
+    .checklist .check-title {
+      font-weight: 600;
+      color: var(--gray-900);
+    }
+
+    .checklist .check-desc {
+      font-size: 0.88rem;
+      color: var(--gray-500);
+      margin-top: 0.15rem;
+    }
+
+    /* Objection table */
+    .objection-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      margin-top: 1rem;
+    }
+
+    .objection-table th {
+      background: var(--blue-900);
+      color: var(--white);
+      font-weight: 600;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.7rem 1rem;
+      text-align: left;
+    }
+
+    .objection-table td {
+      padding: 0.75rem 1rem;
+      font-size: 0.9rem;
+      border-bottom: 1px solid var(--gray-100);
+      vertical-align: top;
+    }
+
+    .objection-table td:first-child {
+      font-weight: 600;
+      color: var(--red-700);
+      white-space: nowrap;
+      width: 200px;
+    }
+
+    .objection-table tbody tr:nth-child(even) {
+      background: var(--blue-50);
+    }
+
+    /* Collapsible */
+    details {
+      background: var(--white);
+      border: 1px solid var(--gray-100);
+      border-radius: var(--radius);
+      margin-bottom: 0.75rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    details summary {
+      padding: 0.9rem 1.25rem;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--blue-900);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    details summary::before {
+      content: "\25B6";
+      font-size: 0.7rem;
+      color: var(--blue-600);
+      transition: transform 0.2s;
+    }
+
+    details[open] summary::before {
+      transform: rotate(90deg);
+    }
+
+    details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details .detail-body {
+      padding: 0 1.25rem 1rem;
+    }
+
+    details .detail-body ul {
+      margin-left: 1.2rem;
+      margin-top: 0.4rem;
+    }
+
+    details .detail-body li {
+      margin-bottom: 0.25rem;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.82rem;
+      color: var(--gray-300);
+      border-top: 1px solid var(--gray-100);
+    }
+
+    /* Print */
+    @media print {
+      header { background: var(--blue-900) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      body { font-size: 11pt; }
+      section { break-inside: avoid; }
+      details { border: none; box-shadow: none; }
+      details[open] .detail-body { display: block; }
+    }
+
+    @media (max-width: 700px) {
+      header h1 { font-size: 1.6rem; }
+      .stack-grid { grid-template-columns: 1fr; }
+      .stack-grid .hdr:nth-child(2), .stack-grid .hdr:nth-child(3),
+      .stack-grid .cell:nth-child(3n+5), .stack-grid .cell:nth-child(3n+6) { display: none; }
+      .pillar-grid { grid-template-columns: 1fr; }
+      .hax-grid { grid-template-columns: 1fr; }
+      .objection-table td:first-child { white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>Responsible AI Cheat Sheet</h1>
+    <p>Key talking points, design requirements, and objection handlers for selling Copilot Studio agents with responsible AI confidence.</p>
+    <div class="badge-row">
+      <span class="badge">RAI Standard v2</span>
+      <span class="badge">Impact Assessment</span>
+      <span class="badge">Frontier Governance</span>
+      <span class="badge">Maturity Model</span>
+      <span class="badge">HAX Guidelines</span>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ───────────── FRAMEWORK STACK ───────────── -->
+  <section>
+    <h2>Microsoft's RAI Framework Stack</h2>
+    <p>Five documents form a layered governance system. When customers ask "how does Microsoft handle responsible AI?", this is the story:</p>
+
+    <div class="stack-grid">
+      <div class="hdr">Layer</div>
+      <div class="hdr">Document</div>
+      <div class="hdr">What It Does</div>
+
+      <div class="cell"><strong>Principles</strong></div>
+      <div class="cell">RAI Standard v2</div>
+      <div class="cell">17 Goals across 6 pillars &mdash; the enforceable "what you must do"</div>
+
+      <div class="cell"><strong>Process</strong></div>
+      <div class="cell">Impact Assessment Template</div>
+      <div class="cell">Step-by-step template teams fill out per AI system</div>
+
+      <div class="cell"><strong>Frontier&nbsp;Risk</strong></div>
+      <div class="cell">Frontier Governance Framework</div>
+      <div class="cell">Tracks CBRN, cyber, and autonomy risks in cutting-edge models</div>
+
+      <div class="cell"><strong>Maturity</strong></div>
+      <div class="cell">RAI Maturity Model</div>
+      <div class="cell">24-dimension model to assess org RAI maturity (Levels 1&ndash;5)</div>
+
+      <div class="cell"><strong>UX&nbsp;Design</strong></div>
+      <div class="cell">HAX Workbook</div>
+      <div class="cell">18 human-AI interaction guidelines for building good agent experiences</div>
+    </div>
+  </section>
+
+  <!-- ───────────── TALKING POINTS ───────────── -->
+  <section>
+    <h2>Top Talking Points</h2>
+
+    <div class="talk-card">
+      <div class="quote">"Microsoft doesn't just have principles &mdash; it has enforceable requirements."</div>
+      <p>The RAI Standard v2 defines 17 concrete Goals with numbered requirements (A1.1, T3.2, F1.5, etc.) that product teams must satisfy before release. Products can be <strong>blocked from shipping</strong> if Responsible Release Criteria aren't met.</p>
+    </div>
+
+    <div class="talk-card">
+      <div class="quote">"Every AI system goes through an Impact Assessment &mdash; including agents built on our platform."</div>
+      <p>The Impact Assessment Template forces teams to think through intended uses, stakeholder mapping, fairness considerations, task complexity, human oversight models, and sensitive-use triggers <em>before</em> development starts.</p>
+    </div>
+
+    <div class="talk-card">
+      <div class="quote">"The frontier models powering your agents are governed at the highest level."</div>
+      <p>Microsoft's Frontier Governance Framework (Feb 2025) tracks three high-risk capability areas&mdash;CBRN, offensive cyber, and advanced autonomy&mdash;with a formal <strong>Low &rarr; Medium &rarr; High &rarr; Critical</strong> risk scale. High/Critical models require additional mitigations before deployment. There is a formal pause-and-review gate.</p>
+    </div>
+
+    <div class="talk-card">
+      <div class="quote">"We can help you assess where you are on the RAI maturity curve."</div>
+      <p>The Maturity Model covers 24 dimensions across Org Foundations, Team Approach, and RAI Practice. Most organizations are at Level 1&ndash;2. The #1 driver of maturity is <strong>cross-discipline collaboration</strong>&mdash;not tooling, not policy. This is a powerful consultative selling tool.</p>
+    </div>
+  </section>
+
+  <!-- ───────────── 6 PILLARS ───────────── -->
+  <section>
+    <h2>The 6 RAI Principles &amp; Their Goals</h2>
+    <div class="pillar-grid">
+      <div class="pillar">
+        <div class="pillar-title"><span class="dot dot-blue"></span> Accountability (A1&ndash;A5)</div>
+        <ul>
+          <li><strong>A1</strong> &mdash; Impact Assessment</li>
+          <li><strong>A2</strong> &mdash; Sensitive &amp; Restricted Use oversight</li>
+          <li><strong>A3</strong> &mdash; Fit for purpose</li>
+          <li><strong>A4</strong> &mdash; Data governance</li>
+          <li><strong>A5</strong> &mdash; Human oversight &amp; control</li>
+        </ul>
+      </div>
+      <div class="pillar">
+        <div class="pillar-title"><span class="dot dot-green"></span> Transparency (T1&ndash;T3)</div>
+        <ul>
+          <li><strong>T1</strong> &mdash; System intelligibility for decisions</li>
+          <li><strong>T2</strong> &mdash; Stakeholder communication</li>
+          <li><strong>T3</strong> &mdash; Disclosure of AI interaction</li>
+        </ul>
+      </div>
+      <div class="pillar">
+        <div class="pillar-title"><span class="dot dot-amber"></span> Fairness (F1&ndash;F3)</div>
+        <ul>
+          <li><strong>F1</strong> &mdash; Quality of service across demographics</li>
+          <li><strong>F2</strong> &mdash; Equitable resource &amp; opportunity allocation</li>
+          <li><strong>F3</strong> &mdash; Minimize stereotyping, demeaning, erasing</li>
+        </ul>
+      </div>
+      <div class="pillar">
+        <div class="pillar-title"><span class="dot dot-red"></span> Reliability &amp; Safety (RS1&ndash;RS3)</div>
+        <ul>
+          <li><strong>RS1</strong> &mdash; Operational guidance &amp; error rates</li>
+          <li><strong>RS2</strong> &mdash; Failure remediation &amp; rollback</li>
+          <li><strong>RS3</strong> &mdash; Ongoing monitoring &amp; feedback</li>
+        </ul>
+      </div>
+      <div class="pillar">
+        <div class="pillar-title"><span class="dot dot-purple"></span> Privacy &amp; Security (PS1&ndash;PS2)</div>
+        <ul>
+          <li><strong>PS1</strong> &mdash; Microsoft Privacy Standard compliance</li>
+          <li><strong>PS2</strong> &mdash; Microsoft Security Policy compliance</li>
+        </ul>
+      </div>
+      <div class="pillar">
+        <div class="pillar-title"><span class="dot dot-gray"></span> Inclusiveness (I1)</div>
+        <ul>
+          <li><strong>I1</strong> &mdash; Microsoft Accessibility Standards compliance</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── MATURITY MODEL ───────────── -->
+  <section>
+    <h2>RAI Maturity Model &mdash; Consultative Selling Tool</h2>
+    <p>Use this to position yourself as a strategic advisor, not just a product seller. Walk customers through where they sit today and where they want to be.</p>
+
+    <table class="maturity-table">
+      <thead>
+        <tr>
+          <th>Category</th>
+          <th>Key Dimensions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Org&nbsp;Foundations</strong></td>
+          <td>Leadership &amp; Culture, Governance, RAI Policy, Compliance Processes &amp; Infrastructure, Knowledge Resources, Tooling</td>
+        </tr>
+        <tr>
+          <td><strong>Team&nbsp;Approach</strong></td>
+          <td>Cross-discipline collaboration, Sociotechnical approach, Common language, Timing of RAI in lifecycle, Motivation for AI products</td>
+        </tr>
+        <tr>
+          <td><strong>RAI&nbsp;Practice</strong></td>
+          <td>Accountability, Transparency (internal &amp; external), Risk identification / measurement / mitigation / monitoring, AI Privacy &amp; Security</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <details>
+      <summary>The 5 Maturity Levels</summary>
+      <div class="detail-body">
+        <ul>
+          <li><strong>Level 1 &mdash; Latent:</strong> No formal RAI efforts. Possibly some general messaging.</li>
+          <li><strong>Level 2 &mdash; Emerging:</strong> Organization states it values RAI but C-suite doesn't allocate resources. Work driven by a few passionate individuals.</li>
+          <li><strong>Level 3 &mdash; Developing:</strong> Some RAI aspects prioritized. Resources beginning to flow. Policy exists but documentation is high-level.</li>
+          <li><strong>Level 4 &mdash; Realizing:</strong> RAI valued and prioritized. Long-term investment planned. Some teams incentivized with explicit RAI commitments and performance indicators.</li>
+          <li><strong>Level 5 &mdash; Leading:</strong> RAI fully integrated into business as usual. AI products not released unless major known RAI risks are addressed. C-suite sets clear commitments. All teams incentivized.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details>
+      <summary>Key Insight: Collaboration is the #1 Maturity Driver</summary>
+      <div class="detail-body">
+        <p>Across 90+ interviews, collaboration surfaced as <em>the</em> core driver of RAI maturity. Organizations that silo RAI work in a compliance team don't mature. RAI requires multiple perspectives: engineers, designers, data scientists, domain experts, and end-user advocates working together.</p>
+        <p>No organization should expect to reach high maturity without first building cross-discipline collaboration.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Usage Tips for Customer Conversations</summary>
+      <div class="detail-body">
+        <ul>
+          <li>Use as a <strong>map for guidance</strong>, not a measurement tool for punitive purposes.</li>
+          <li>Don't average scores across dimensions &mdash; context matters. Level 5 in tooling is not the same impact as Level 5 in leadership &amp; culture.</li>
+          <li>Have both senior leaders <em>and</em> team members assess &mdash; divergence in perception is a growth signal.</li>
+          <li>Progression between lower levels (1&rarr;2, 2&rarr;3) requires creating new processes &mdash; harder. Higher levels (3&rarr;4, 4&rarr;5) often mean formalizing what already exists &mdash; easier.</li>
+          <li>Level 5 may not be applicable or desirable for every organization.</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <!-- ───────────── HAX GUIDELINES ───────────── -->
+  <section>
+    <h2>HAX Guidelines &mdash; Agent UX Design Must-Haves</h2>
+    <p>From Microsoft's Human-AI Interaction (HAX) Workbook. These 18 guidelines directly apply when designing Copilot Studio agents. The most critical ones for agent scenarios:</p>
+
+    <div class="hax-grid">
+      <div class="hax-card">
+        <div class="hax-num">1</div>
+        <div class="hax-body">
+          <strong>Make clear what the system can do</strong>
+          <span>Agents need explicit capability descriptions. Don't let users assume it can do more than it can.</span>
+        </div>
+      </div>
+      <div class="hax-card">
+        <div class="hax-num">2</div>
+        <div class="hax-body">
+          <strong>Make clear how well it can do it</strong>
+          <span>Use modest language ("I may be able to help" not "I will solve this"). Show confidence levels where possible.</span>
+        </div>
+      </div>
+      <div class="hax-card">
+        <div class="hax-num">5</div>
+        <div class="hax-body">
+          <strong>Match relevant social norms</strong>
+          <span>Agents deployed globally need cultural and linguistic awareness in tone, formality, and address.</span>
+        </div>
+      </div>
+      <div class="hax-card">
+        <div class="hax-num">6</div>
+        <div class="hax-body">
+          <strong>Mitigate social biases</strong>
+          <span>Test with diverse user populations. Verify performance across accents, dialects, and cultural contexts.</span>
+        </div>
+      </div>
+      <div class="hax-card">
+        <div class="hax-num">8</div>
+        <div class="hax-body">
+          <strong>Support efficient dismissal</strong>
+          <span>Users must be able to easily stop, dismiss, or ignore the agent at any time.</span>
+        </div>
+      </div>
+      <div class="hax-card">
+        <div class="hax-num">9</div>
+        <div class="hax-body">
+          <strong>Support efficient correction</strong>
+          <span>Make it easy to edit, refine, or recover when the agent is wrong. Let users fix mistakes in-flow.</span>
+        </div>
+      </div>
+      <div class="hax-card">
+        <div class="hax-num">10</div>
+        <div class="hax-body">
+          <strong>Scope services when in doubt</strong>
+          <span>When uncertain, ask for clarification rather than guessing wrong. Less is more when confidence is low.</span>
+        </div>
+      </div>
+      <div class="hax-card">
+        <div class="hax-num">11</div>
+        <div class="hax-body">
+          <strong>Make clear why it did what it did</strong>
+          <span>Explainability matters &mdash; especially for decision-support agents. Show reasoning or source citations.</span>
+        </div>
+      </div>
+      <div class="hax-card">
+        <div class="hax-num">15</div>
+        <div class="hax-body">
+          <strong>Encourage granular feedback</strong>
+          <span>Thumbs up/down, ratings, corrections &mdash; build improvement loops into the agent experience.</span>
+        </div>
+      </div>
+      <div class="hax-card">
+        <div class="hax-num">17</div>
+        <div class="hax-body">
+          <strong>Provide global controls</strong>
+          <span>Let admins customize what data the agent accesses and how it behaves. Respect data boundaries.</span>
+        </div>
+      </div>
+      <div class="hax-card">
+        <div class="hax-num">18</div>
+        <div class="hax-body">
+          <strong>Notify users about changes</strong>
+          <span>When the agent's model or capabilities update, inform users so they can recalibrate expectations.</span>
+        </div>
+      </div>
+      <div class="hax-card">
+        <div class="hax-num">3</div>
+        <div class="hax-body">
+          <strong>Time services based on context</strong>
+          <span>Don't interrupt users during critical tasks. Be aware of the user's environment and activity.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── DESIGN CHECKLIST ───────────── -->
+  <section>
+    <h2>Design Checklist for Every Copilot Studio Agent</h2>
+    <p>Before finalizing any agent design, ensure these are addressed:</p>
+
+    <ul class="checklist">
+      <li>
+        <div class="check-icon"></div>
+        <div>
+          <span class="check-ref">RAI Standard A5</span>
+          <div class="check-title">Human Oversight Model</div>
+          <div class="check-desc">Who monitors the agent? How do they intervene? Can they override it? Define oversight roles and control mechanisms. This is non-negotiable for all AI systems.</div>
+        </div>
+      </li>
+      <li>
+        <div class="check-icon"></div>
+        <div>
+          <span class="check-ref">RAI Standard T3</span>
+          <div class="check-title">AI Disclosure</div>
+          <div class="check-desc">The agent must identify itself as AI. Copilot Studio has this built in, but custom integrations (Foundry, Teams) need explicit disclosure UX.</div>
+        </div>
+      </li>
+      <li>
+        <div class="check-icon"></div>
+        <div>
+          <span class="check-ref">RAI Standard RS2</span>
+          <div class="check-title">Failure Planning</div>
+          <div class="check-desc">What happens when the agent gives wrong info? Define rollback procedures, fallback options, notification plans, and document expected error rates.</div>
+        </div>
+      </li>
+      <li>
+        <div class="check-icon"></div>
+        <div>
+          <span class="check-ref">Impact Assessment 3.6</span>
+          <div class="check-title">Sensitive Use Screening</div>
+          <div class="check-desc">Does the agent touch legal decisions, healthcare, employment, housing, insurance, or social welfare? If yes, it triggers extra review. Flag this early in the engagement.</div>
+        </div>
+      </li>
+      <li>
+        <div class="check-icon"></div>
+        <div>
+          <span class="check-ref">RAI Standard F1&ndash;F3</span>
+          <div class="check-title">Fairness Across Demographics</div>
+          <div class="check-desc">Especially for agents handling HR, customer service, or public-facing interactions. Identify at-risk demographic groups and test with diverse inputs.</div>
+        </div>
+      </li>
+      <li>
+        <div class="check-icon"></div>
+        <div>
+          <span class="check-ref">RAI Standard RS3</span>
+          <div class="check-title">Ongoing Monitoring Plan</div>
+          <div class="check-desc">Agents aren't ship-and-forget. Define monitoring channels, feedback loops, escalation paths, and evaluation cadence. Review at least annually.</div>
+        </div>
+      </li>
+      <li>
+        <div class="check-icon"></div>
+        <div>
+          <span class="check-ref">Impact Assessment 2.7</span>
+          <div class="check-title">Human-in-the-Loop Classification</div>
+          <div class="check-desc">Define where the agent falls: fully automated, human-reviews-before-action, human-decides-based-on-output, or alert-only. This shapes the entire architecture.</div>
+        </div>
+      </li>
+      <li>
+        <div class="check-icon"></div>
+        <div>
+          <span class="check-ref">RAI Standard T2</span>
+          <div class="check-title">Transparency Documentation</div>
+          <div class="check-desc">Publish capabilities, intended uses, limitations, unsupported uses, and performance evidence. For platform services, a Transparency Note is required.</div>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ───────────── IMPACT ASSESSMENT ───────────── -->
+  <section>
+    <h2>Impact Assessment &mdash; Key Sections for Agents</h2>
+    <p>The Impact Assessment is the process backbone. For Copilot Studio agent engagements, these sections matter most:</p>
+
+    <details>
+      <summary>Section 1: System Information</summary>
+      <div class="detail-body">
+        <ul>
+          <li><strong>1.4 System purpose</strong> &mdash; how the agent addresses user needs using AI</li>
+          <li><strong>1.6 Geographic areas &amp; languages</strong> &mdash; deployment regions, supported languages, cultural considerations</li>
+          <li><strong>1.8 Intended uses</strong> &mdash; who uses it, for what task, and in what context. Not the same as features.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details>
+      <summary>Section 2: Intended Uses Deep Dive</summary>
+      <div class="detail-body">
+        <ul>
+          <li><strong>2.2 Stakeholders, benefits &amp; harms</strong> &mdash; map every stakeholder and their potential positive/negative outcomes</li>
+          <li><strong>2.4 Fairness considerations</strong> &mdash; for each Fairness Goal, identify affected demographics</li>
+          <li><strong>2.6 Task complexity</strong> &mdash; simple (classification) vs. complex (generation) &mdash; agents are almost always "complex"</li>
+          <li><strong>2.7 Role of humans</strong> &mdash; 5-level scale from "troubleshooting only" to "must approve before action"</li>
+          <li><strong>2.8 Deployment environment</strong> &mdash; simple (controlled) vs. complex (open, unpredictable) &mdash; most agent scenarios are "complex"</li>
+        </ul>
+      </div>
+    </details>
+
+    <details>
+      <summary>Section 3: Adverse Impact</summary>
+      <div class="detail-body">
+        <ul>
+          <li><strong>3.2 Unsupported uses</strong> &mdash; what the agent was NOT designed for</li>
+          <li><strong>3.4 Impact of failure</strong> &mdash; what happens with false positives/negatives for each stakeholder</li>
+          <li><strong>3.5 Impact of misuse</strong> &mdash; intentional or unintentional misuse scenarios</li>
+          <li><strong>3.6 Sensitive Use triggers</strong> &mdash; legal position, life opportunities, physical/psychological injury, human rights</li>
+        </ul>
+      </div>
+    </details>
+
+    <details>
+      <summary>Section 5: Summary &amp; Goal Applicability</summary>
+      <div class="detail-body">
+        <p>Map identified harms to specific RAI Standard Goals and document mitigations. Then confirm which of the 17 Goals apply to this specific agent. For most Copilot Studio agents:</p>
+        <ul>
+          <li>All Accountability Goals apply (A1&ndash;A5)</li>
+          <li>T1 applies if the agent informs decisions about people</li>
+          <li>T2 always applies</li>
+          <li>T3 applies if the agent could be mistaken for a human</li>
+          <li>F1&ndash;F3 apply if the agent serves diverse populations or allocates resources</li>
+          <li>RS1&ndash;RS3 always apply</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <!-- ───────────── FRONTIER GOVERNANCE ───────────── -->
+  <section>
+    <h2>Frontier Governance &mdash; Model Safety Story</h2>
+    <p>Use this when customers ask about the safety of the underlying models powering Copilot Studio.</p>
+
+    <details>
+      <summary>Three Tracked High-Risk Capabilities</summary>
+      <div class="detail-body">
+        <ul>
+          <li><strong>CBRN weapons</strong> &mdash; can the model help create chemical, biological, radiological, or nuclear threats?</li>
+          <li><strong>Offensive cyber operations</strong> &mdash; can it enable highly disruptive or destructive cyberattacks?</li>
+          <li><strong>Advanced autonomy</strong> &mdash; can it complete expert-level tasks autonomously, including AI R&amp;D?</li>
+        </ul>
+      </div>
+    </details>
+
+    <details>
+      <summary>Risk Level Scale (Low &rarr; Critical)</summary>
+      <div class="detail-body">
+        <ul>
+          <li><strong>Low/Medium</strong> &mdash; deployment allowed with standard Responsible AI Program requirements</li>
+          <li><strong>High</strong> &mdash; further review and mitigations required. Security measures protective against most cybercrime groups and insider threats. Restricted access, defense in depth, advanced red teaming.</li>
+          <li><strong>Critical</strong> &mdash; highest safeguards. Hardened tamper-resistant environments, physical bandwidth limitations, pause-and-review before deployment.</li>
+        </ul>
+        <p>If a risk cannot be sufficiently mitigated, Microsoft will <strong>pause development and deployment</strong> until mitigation practices catch up.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Safety Mitigations Applied</summary>
+      <div class="detail-body">
+        <ul>
+          <li><strong>Harm refusal</strong> &mdash; model trained to refuse harmful requests related to tracked capabilities</li>
+          <li><strong>Deployment guidance</strong> &mdash; documentation of capabilities, limitations, prohibited uses, evaluation results</li>
+          <li><strong>Monitoring &amp; remediation</strong> &mdash; abuse monitoring, incident reporting channels, automated chain-of-thought monitoring</li>
+          <li><strong>Phased release</strong> &mdash; trusted user groups, usage studies before general availability</li>
+          <li><strong>Post-mitigation re-evaluation</strong> &mdash; model re-tested after mitigations to confirm risk reduced to Low/Medium</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <!-- ───────────── OBJECTION HANDLING ───────────── -->
+  <section>
+    <h2>Objection Handling</h2>
+
+    <table class="objection-table">
+      <thead>
+        <tr>
+          <th>Customer Says</th>
+          <th>Your Response</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>"RAI is just PR"</td>
+          <td>Microsoft has 17 enforceable Goals with numbered requirements. Products can be blocked from release if they don't meet Responsible Release Criteria. The Office of Responsible AI reviews Sensitive Uses independently.</td>
+        </tr>
+        <tr>
+          <td>"We're too small for this"</td>
+          <td>The Maturity Model shows most orgs start at Level 1&ndash;2. Start with an Impact Assessment on your highest-risk agent and build from there. You don't need Level 5 to ship responsibly.</td>
+        </tr>
+        <tr>
+          <td>"This slows us down"</td>
+          <td>The Impact Assessment is designed to be done early &mdash; during product vision. It prevents costly rework later when you discover fairness or safety gaps in production. Think of it as shift-left for risk.</td>
+        </tr>
+        <tr>
+          <td>"What about frontier model risk?"</td>
+          <td>Microsoft tracks CBRN, cyber, and autonomy risks with formal capability thresholds. Models rated High or Critical require additional mitigations and executive sign-off before deployment. There's a formal pause gate.</td>
+        </tr>
+        <tr>
+          <td>"How is this different from compliance?"</td>
+          <td>Compliance is the floor. The Maturity Model shows 5 levels &mdash; Level 5 orgs have RAI integrated into business-as-usual, not bolted on as a checkbox. The real value is cross-discipline collaboration and proactive risk identification.</td>
+        </tr>
+        <tr>
+          <td>"Our industry doesn't need this"</td>
+          <td>The Sensitive Use triggers cover any AI touching legal position, life opportunities, physical safety, or human rights. If the agent affects decisions about people &mdash; hiring, customer service, claims &mdash; these apply regardless of industry.</td>
+        </tr>
+        <tr>
+          <td>"We already have an ethics board"</td>
+          <td>Great &mdash; that covers Leadership &amp; Culture (one dimension). The Maturity Model has 23 more. Tooling, compliance infrastructure, cross-team collaboration, ongoing monitoring, and hands-on RAI practice are where the real work happens.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ───────────── QUICK REF ───────────── -->
+  <section>
+    <h2>Quick Reference: Key Terms</h2>
+    <details>
+      <summary>Responsible Release Criteria</summary>
+      <div class="detail-body">
+        <p>Documented thresholds that must be met before a system can ship. Includes performance metrics, error rates, fairness metrics, and human oversight evaluations. If criteria aren't met, teams must consult reviewers and the Office of Responsible AI for Sensitive Uses.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Sensitive Use</summary>
+      <div class="detail-body">
+        <p>AI use that could: affect someone's legal status or life opportunities (credit, education, employment, healthcare, housing, insurance, social welfare); risk physical or psychological injury; or threaten human rights. Triggers additional review by the Office of Responsible AI.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Restricted Use</summary>
+      <div class="detail-body">
+        <p>Uses subject to legal or internal policy restrictions. Must be documented and must follow specific requirements for those restrictions.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Transparency Note</summary>
+      <div class="detail-body">
+        <p>Required documentation for platform services made available to external customers/partners. Must include capabilities, intended uses, limitations, unsupported uses, performance evidence, fairness information, and operational guidance.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Impact Assessment</summary>
+      <div class="detail-body">
+        <p>Comprehensive assessment completed early in development that documents system purpose, stakeholders, intended uses, fairness considerations, data requirements, potential harms, and goal applicability. Updated at least annually.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Ongoing Evaluation Checkpoint</summary>
+      <div class="detail-body">
+        <p>Requirements tagged for recurring evaluation throughout the system lifecycle &mdash; not just at launch. Covers performance metrics, fairness metrics, reliability, and human oversight effectiveness.</p>
+      </div>
+    </details>
+  </section>
+
+</main>
+
+<footer>
+  <p>Synthesized from Microsoft RAI Standard v2, Impact Assessment Template, Frontier Governance Framework, RAI Maturity Model, and HAX Workbook.</p>
+  <p>Internal reference only. Not for customer distribution.</p>
+</footer>
+
+</body>
+</html>
